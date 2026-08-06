@@ -1,0 +1,31 @@
+<section class="login" aria-labelledby="welcome-title">
+  <div class="intro">
+    <p>CIVICDESK</p>
+    <h1 id="welcome-title">Make every service <i>feel simple.</i></h1>
+    <span>Fast citizen application entry for your service desk.</span>
+  </div>
+
+  <div class="card">
+    <small>STAFF ENTRY</small>
+    <h2>Let's get started</h2>
+    <p>Enter your name to open today's service desk.</p>
+
+    <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+      <label for="login-name">Your name</label>
+      <input
+        id="login-name"
+        formControlName="name"
+        placeholder="e.g. Ramesh Kumar"
+        autocomplete="name"
+      />
+      @if (form.controls.name.invalid && form.controls.name.touched) {
+        <small class="field-error"
+          >Please enter between 2 and 100 characters.</small
+        >
+      }
+      <button type="submit">Sign in </button>
+    </form>
+
+    <em>No password required</em>
+  </div>
+</section>

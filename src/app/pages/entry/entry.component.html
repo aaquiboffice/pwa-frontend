@@ -1,0 +1,171 @@
+<section class="app" aria-labelledby="entry-title">
+  <!-- <header>
+    <div>
+      <small>NEW APPLICATION</small>
+      <h1 id="entry-title">Citizen details</h1>
+      <p>Capture the details below to create a service entry.</p>
+    </div>
+  </header> -->
+  @if (saved()) {
+    <div class="success" role="status">
+       Entry saved successfully 
+      <button type="button" class="add-another" (click)="resetSavedMessage()">
+        Add another
+      </button>
+    </div>
+  }
+  <form class="form card" [formGroup]="form" (ngSubmit)="save()" novalidate>
+    <h3>
+      01
+      <span
+        >Personal information <small>Basic details of the citizen</small></span
+      >
+    </h3>
+    <div class="grid">
+      <label for="name"
+        >Name *<input
+          id="name"
+          formControlName="name"
+          placeholder="Full name"
+          autocomplete="name"
+          (input)="onNameInput($event)"
+          [attr.aria-invalid]="isInvalid(form.controls.name)"
+        />
+        @if (isInvalid(form.controls.name)) {
+          <small class="field-error">{{
+            validationMessage(form.controls.name, "Name")
+          }}</small>
+        }
+      </label>
+      <label for="contact-number"
+        >Contact number *<input
+          id="contact-number"
+          formControlName="contactNumber"
+          placeholder="10-digit mobile number"
+          inputmode="numeric"
+          maxlength="10"
+          autocomplete="tel"
+          (input)="onDigitsInput('contactNumber', $event)"
+          [attr.aria-invalid]="isInvalid(form.controls.contactNumber)"
+        />
+        @if (isInvalid(form.controls.contactNumber)) {
+          <small class="field-error">{{
+            validationMessage(form.controls.contactNumber, "Contact number")
+          }}</small>
+        }
+      </label>
+      <label for="apartment-name"
+        >Apartment name *<input
+          id="apartment-name"
+          formControlName="apartmentName"
+          placeholder="Apartment / locality"
+          [attr.aria-invalid]="isInvalid(form.controls.apartmentName)"
+        />
+        @if (isInvalid(form.controls.apartmentName)) {
+          <small class="field-error">{{
+            validationMessage(form.controls.apartmentName, "Apartment name")
+          }}</small>
+        }
+      </label>
+      <label for="epic-number"
+        >EPIC number<input
+          id="epic-number"
+          formControlName="epicNumber"
+          placeholder="ABC1234567"
+          maxlength="10"
+          autocapitalize="characters"
+          (input)="onEpicInput($event)"
+          [attr.aria-invalid]="isInvalid(form.controls.epicNumber)"
+        />
+        @if (isInvalid(form.controls.epicNumber)) {
+          <small class="field-error">{{
+            validationMessage(form.controls.epicNumber, "EPIC number")
+          }}</small>
+        }
+      </label>
+      <label for="aadhar-number"
+        >Aadhaar number<input
+          id="aadhar-number"
+          formControlName="aadharNumber"
+          placeholder="12-digit Aadhaar number"
+          inputmode="numeric"
+          maxlength="12"
+          autocomplete="off"
+          (input)="onDigitsInput('aadharNumber', $event)"
+          [attr.aria-invalid]="isInvalid(form.controls.aadharNumber)"
+        />
+        @if (isInvalid(form.controls.aadharNumber)) {
+          <small class="field-error">{{
+            validationMessage(form.controls.aadharNumber, "Aadhaar number")
+          }}</small>
+        }
+      </label>
+    </div>
+    <h3>
+      02
+      <span>Service requested <small>Choose the application type</small></span>
+    </h3>
+    <div class="grid">
+      <label for="service"
+        >Working *<select
+          id="service"
+          formControlName="service"
+          [attr.aria-invalid]="isInvalid(form.controls.service)"
+        >
+          <option value="">Select a service</option>
+          @for (option of serviceOptions; track option.value) {
+            <option [value]="option.value">{{ option.label }}</option>
+          }
+        </select>
+        @if (isInvalid(form.controls.service)) {
+          <small class="field-error">{{
+            validationMessage(form.controls.service, "Working")
+          }}</small>
+        }
+      </label>
+      @if (isRationCardSelected()) {
+        <label for="ration-action"
+          >Ration card action *<select
+            id="ration-action"
+            formControlName="rationAction"
+            [attr.aria-invalid]="isInvalid(form.controls.rationAction)"
+          >
+            <option value="">Select an action</option>
+            @for (option of rationActionOptions; track option.value) {
+              <option [value]="option.value">{{ option.label }}</option>
+            }
+          </select>
+          @if (isInvalid(form.controls.rationAction)) {
+            <small class="field-error">{{
+              validationMessage(
+                form.controls.rationAction,
+                "Ration card action"
+              )
+            }}</small>
+          }
+        </label>
+      }
+      <label for="status"
+        >Status *<select id="status" formControlName="status">
+          <option value="Pending">Pending</option>
+          <option value="In progress">In progress</option>
+          <option value="Completed">Completed</option>
+        </select>
+        @if (isInvalid(form.controls.status)) {
+          <small class="field-error">{{
+            validationMessage(form.controls.status, "Status")
+          }}</small>
+        }
+      </label>
+    </div>
+    @if (submitError()) {
+      <p class="submit-error" role="alert">{{ submitError() }}</p>
+    }
+    <footer>
+      <span>* Required fields</span
+      ><button type="submit" [disabled]="saving()">
+        {{ saving() ? "Saving" : "Save entry" }} 
+      </button>
+    </footer>
+  </form>
+</section>  

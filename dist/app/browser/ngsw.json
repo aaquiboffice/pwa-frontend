@@ -1,0 +1,69 @@
+{
+  "configVersion": 1,
+  "timestamp": 1785923755906,
+  "index": "/index.html",
+  "assetGroups": [
+    {
+      "name": "app-shell",
+      "installMode": "prefetch",
+      "updateMode": "prefetch",
+      "cacheQueryOptions": {
+        "ignoreVary": true
+      },
+      "urls": [
+        "/assets/icons/icon-192.svg",
+        "/assets/icons/icon-512.svg",
+        "/index.html",
+        "/main-5OUCKHWL.js",
+        "/manifest.webmanifest",
+        "/polyfills-RV3JTMEC.js",
+        "/styles-VQSGJCUW.css"
+      ],
+      "patterns": []
+    }
+  ],
+  "dataGroups": [
+    {
+      "name": "api",
+      "patterns": [
+        "\\/api\\/.*"
+      ],
+      "strategy": "freshness",
+      "maxSize": 50,
+      "maxAge": 3600000,
+      "timeoutMs": 10000,
+      "cacheQueryOptions": {
+        "ignoreVary": true
+      },
+      "version": 1
+    }
+  ],
+  "hashTable": {
+    "/assets/icons/icon-192.svg": "536fd7529bb1e213fa7cd65d7316e55d592f889c",
+    "/assets/icons/icon-512.svg": "b7d43b37da0de3ed8c2440dd80502f10d65a965a",
+    "/index.html": "12b65a9c21d7f9c6163f1b45093cbc477ee20b00",
+    "/main-5OUCKHWL.js": "af2b801c1b7cc0f138be48c9bfd291f949222124",
+    "/manifest.webmanifest": "cc8447a39f7058024fc42956c22dd213480b44f4",
+    "/polyfills-RV3JTMEC.js": "e83dcd401293cfb45ad0988a17d1815b3bb09c33",
+    "/styles-VQSGJCUW.css": "a45f796fd4fc3929d19e6158652dcefbd70dc578"
+  },
+  "navigationUrls": [
+    {
+      "positive": true,
+      "regex": "^\\/.*$"
+    },
+    {
+      "positive": false,
+      "regex": "^\\/(?:.+\\/)?[^/]*\\.[^/]*$"
+    },
+    {
+      "positive": false,
+      "regex": "^\\/(?:.+\\/)?[^/]*__[^/]*$"
+    },
+    {
+      "positive": false,
+      "regex": "^\\/(?:.+\\/)?[^/]*__[^/]*\\/.*$"
+    }
+  ],
+  "navigationRequestStrategy": "performance"
+}

@@ -1,0 +1,6 @@
+{
+  "$schema": "./node_modules/@angular/service-worker/config/schema.json",
+  "index": "/index.html",
+  "assetGroups": [{"name":"app-shell","installMode":"prefetch","resources":{"files":["/favicon.ico","/index.html","/*.css","/*.js","/manifest.webmanifest","/assets/**"]}}],
+  "dataGroups": [{"name":"api","urls":["/api/**"],"cacheConfig":{"strategy":"freshness","timeout":"10s","maxSize":50,"maxAge":"1h"}}]
+}
