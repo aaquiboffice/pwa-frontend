@@ -113,7 +113,7 @@
           [attr.aria-invalid]="isInvalid(form.controls.service)"
         >
           <option value="">Select a service</option>
-          @for (option of serviceOptions; track option.value) {
+          @for (option of serviceOptions(); track option.value) {
             <option [value]="option.value">{{ option.label }}</option>
           }
         </select>

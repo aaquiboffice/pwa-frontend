@@ -3,7 +3,7 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { AbstractControl, NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
 import { ApiService, EntryPayload } from '../../core/services/api.service';
-import { RATION_ACTION_OPTIONS, SERVICE_OPTIONS } from '../../core/constants/service-options';
+import { RATION_ACTION_OPTIONS, SERVICE_OPTIONS, SelectOption } from '../../core/constants/service-options';
 
 @Component({
   selector: 'app-entry',
@@ -20,7 +20,7 @@ export class EntryComponent {
   private readonly destroyRef = inject(DestroyRef);
   @Output() readonly exitRequested = new EventEmitter<void>();
 
-  readonly serviceOptions = SERVICE_OPTIONS;
+  readonly serviceOptions = signal<readonly SelectOption[]>(SERVICE_OPTIONS);
   readonly rationActionOptions = RATION_ACTION_OPTIONS;
   readonly saved = signal(false);
   readonly saving = signal(false);
@@ -36,6 +36,9 @@ export class EntryComponent {
 
   constructor() {
     this.form.controls.service.valueChanges.pipe(takeUntilDestroyed(this.destroyRef)).subscribe(() => this.updateRationActionValidation());
+    this.apiService.getServiceOptions().pipe(takeUntilDestroyed(this.destroyRef)).subscribe({
+      next: options => { if (options?.length) this.serviceOptions.set(options); }
+    });
   }
 
   exit(): void { this.exitRequested.emit(); this.router.navigateByUrl('/'); }

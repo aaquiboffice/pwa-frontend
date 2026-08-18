@@ -1,1 +1,11 @@
-*{box-sizing:border-box}body{margin:0;background:#f5f8f6;font-family:Arial,sans-serif;color:#173f39;background-image:radial-gradient(#d7e8e2 1px,transparent 1px);background-size:26px 26px}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: #f5f8f6;
+  font-family: Arial, sans-serif;
+  color: #173f39;
+  background-image: radial-gradient(#d7e8e2 1px, transparent 1px);
+  background-size: 26px 26px;
+}
